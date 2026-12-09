@@ -1,0 +1,42 @@
+CREATE DATABASE monitor_inclusao;
+USE monitor_inclusao;
+
+CREATE TABLE responsavel (
+    cpf VARCHAR(14) PRIMARY KEY,
+    nome VARCHAR(120) NOT NULL,
+    telefone VARCHAR(20),
+    rua VARCHAR(150),
+    numero VARCHAR(20),
+    bairro VARCHAR(100),
+    cidade VARCHAR(100),
+    estado CHAR(2),
+    cep VARCHAR(9)
+);
+
+CREATE TABLE aluno (
+    id_aluno INT PRIMARY KEY,
+    matricula VARCHAR(30) NOT NULL,
+    curso VARCHAR(120) NOT NULL,
+    necessidade_especifica VARCHAR(255),
+    cpf_responsavel VARCHAR(14),
+    FOREIGN KEY (cpf_responsavel) REFERENCES responsavel(cpf)
+);
+
+CREATE TABLE monitor (
+    id_monitor INT PRIMARY KEY,
+    nome VARCHAR(120) NOT NULL,
+    matricula VARCHAR(30) NOT NULL,
+    curso VARCHAR(120) NOT NULL,
+    contato VARCHAR(100)
+);
+
+CREATE TABLE atendimento_acompanhamento (
+    atendimento INT PRIMARY KEY,
+    data DATE NOT NULL,
+    horario TIME NOT NULL,
+    resumo_atividade TEXT,
+    id_aluno INT,
+    id_monitor INT,
+    FOREIGN KEY (id_aluno) REFERENCES aluno(id_aluno),
+    FOREIGN KEY (id_monitor) REFERENCES monitor(id_monitor)
+);
