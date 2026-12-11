@@ -1,0 +1,19 @@
+--Os comandos SQL mais importantes
+
+SELECT- Extrai dados de um banco de dados
+UPDATE- Atualiza dados em um banco de dados
+DELETE- Exclui dados de um banco de dados
+INSERT INTO- insere novos dados em um banco de dados
+CREATE DATABASE- cria um novo banco de dados
+ALTER DATABASE- modifica um banco de dados
+CREATE TABLE- cria uma nova tabela
+ALTER TABLE- modifica uma tabela
+DROP TABLE- exclui uma tabela
+CREATE INDEX- cria um índice (chave de pesquisa)
+DROP INDEX- exclui um índice
+
+
+
+## Referências
+
+-- W3SCHOOLS. **MySQL SQL**. Disponível em: https://www.w3schools.com/mysql/mysql_sql.asp. Acesso em: 11 dez. 2026.
