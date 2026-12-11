@@ -1,3 +1,20 @@
+--1. Estrutura das Tabelas
+--responsavel: Armazena dados cadastrais e de endereço dos responsáveis legais, utilizando o cpf como chave primária (PRIMARY KEY).
+
+--aluno: Registra os estudantes atendidos (id_aluno), incluindo matrícula, curso e necessidade específica. Vincula-se opcionalmente a um responsável por meio da chave estrangeira cpf_responsavel.
+
+--monitor: Mantém o cadastro dos monitores (id_monitor) com dados acadêmicos (matrícula, curso) e de contato.
+
+--atendimento_acompanhamento: Tabela associativa/transacional que registra cada sessão realizada (atendimento), armazenando data, horário e descrição das atividades, conectando o estudante (id_aluno) ao monitor (id_monitor).
+
+--2. Relacionamentos e Regras de Negócio
+--Responsável → Aluno (1:N): Um responsável pode estar vinculado a vários alunos; a ausência da restrição NOT NULL em cpf_responsavel permite cadastrar alunos maiores de idade ou sem responsável associado.
+
+--Aluno ↔ Monitor (N:M via atendimento_acompanhamento): A tabela de atendimentos resolve o relacionamento muitos-para-muitos, permitindo que um monitor atenda diversos alunos e um aluno receba suporte de diferentes monitores ao longo do tempo.
+
+--Integridade Referencial: O uso de chaves estrangeiras (FOREIGN KEY) garante que nenhum atendimento seja registrado para um aluno ou monitor inexistente na base.
+
+
 CREATE DATABASE monitor_inclusao;
 USE monitor_inclusao;
 
