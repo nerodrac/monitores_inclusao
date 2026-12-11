@@ -14,6 +14,14 @@
 
 --Integridade Referencial: O uso de chaves estrangeiras (FOREIGN KEY) garante que nenhum atendimento seja registrado para um aluno ou monitor inexistente na base.
 
+-- Regras de Integridade Referencial (FOREIGN KEY)
+-- ON UPDATE: Define qual ação o banco de dados deve tomar quando o valor de uma chave primária na tabela pai é alterado e existem registros na tabela filha apontando para ela.
+-- ON DELETE: Define qual ação o banco de dados deve tomar quando um registro da tabela pai é apagado e existem registros na tabela filha referenciando esse registro.
+-- ON UPDATE CASCADE: Propaga automaticamente a alteração feita na chave da tabela pai para todas as linhas correspondentes na tabela filha 
+(ex.: ao atualizar o CPF de um responsável, o campo cpf_responsavel em aluno é atualizado automaticamente).
+-- RESTRICT (ON DELETE RESTRICT / ON UPDATE RESTRICT): Bloqueia a operação na tabela pai sempre que houver registros dependentes na tabela filha 
+(ex.: impede excluir um aluno ou monitor que já possua registros em atendimento_acompanhamento, preservando o histórico).
+
 
 CREATE DATABASE monitor_inclusao;
 USE monitor_inclusao;
@@ -37,6 +45,8 @@ CREATE TABLE aluno (
     necessidade_especifica VARCHAR(255),
     cpf_responsavel VARCHAR(14),
     FOREIGN KEY (cpf_responsavel) REFERENCES responsavel(cpf)
+        ON UPDATE CASCADE
+        ON DELETE SET NULL
 );
 
 CREATE TABLE monitor (
@@ -54,6 +64,10 @@ CREATE TABLE atendimento_acompanhamento (
     resumo_atividade TEXT,
     id_aluno INT,
     id_monitor INT,
-    FOREIGN KEY (id_aluno) REFERENCES aluno(id_aluno),
+    FOREIGN KEY (id_aluno) REFERENCES aluno(id_aluno)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT,
     FOREIGN KEY (id_monitor) REFERENCES monitor(id_monitor)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
 );
