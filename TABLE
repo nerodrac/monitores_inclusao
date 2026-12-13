@@ -45,8 +45,8 @@ CREATE TABLE aluno (
     necessidade_especifica VARCHAR(255),
     cpf_responsavel VARCHAR(14),
     FOREIGN KEY (cpf_responsavel) REFERENCES responsavel(cpf)
-        ON UPDATE CASCADE
-        ON DELETE SET NULL
+        ON UPDATE CASCADE -- Se o CPF do responsável for alterado na tabela 'responsavel', atualiza automaticamente aqui na tabela 'aluno'
+        ON DELETE SET NULL -- Se o responsável for excluído da tabela 'responsavel', este campo fica vazio (NULL), mantendo o cadastro do aluno no sistema
 );
 
 CREATE TABLE monitor (
@@ -65,8 +65,8 @@ CREATE TABLE atendimento_acompanhamento (
     id_aluno INT,
     id_monitor INT,
     FOREIGN KEY (id_aluno) REFERENCES aluno(id_aluno)
-        ON UPDATE CASCADE
-        ON DELETE RESTRICT,
+        ON UPDATE CASCADE -- Se o ID do aluno for alterado na tabela 'aluno', atualiza automaticamente nos registros de atendimento
+        ON DELETE RESTRICT, -- Impede a exclusão do aluno caso ele já possua atendimentos registrados (protege o histórico)
     FOREIGN KEY (id_monitor) REFERENCES monitor(id_monitor)
         ON UPDATE CASCADE
         ON DELETE RESTRICT
