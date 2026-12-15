@@ -18,7 +18,7 @@
 
 USE monitor_inclusao;
 
---1. Tabela responsavel
+-- 1. Tabela responsavel
 INSERT INTO responsavel (cpf, nome, telefone, rua, numero, bairro, cidade, estado, cep) VALUES
 ('101.202.303-01', 'Maria Aparecida Silva', '(21) 98111-0001', 'Rua Visconde de Moraes', '120', 'Ingá', 'Niterói', 'RJ', '24210-145'),
 ('101.202.303-02', 'Carlos Eduardo Souza', '(21) 98111-0002', 'Avenida Amaral Peixoto', '450', 'Centro', 'Niterói', 'RJ', '24020-075'),
@@ -41,7 +41,7 @@ INSERT INTO responsavel (cpf, nome, telefone, rua, numero, bairro, cidade, estad
 ('101.202.303-19', 'Tatiane Mara Teixeira', '(21) 98111-0019', 'Rua Marquês de Paraná', '230', 'Centro', 'Niterói', 'RJ', '24030-210'),
 ('101.202.303-20', 'Rodrigo César Pinto', '(21) 98111-0020', 'Rua Gavião Peixoto', '185', 'Icaraí', 'Niterói', 'RJ', '24230-102');
 
---2. Tabela aluno
+-- 2. Tabela aluno
 INSERT INTO aluno (id_aluno, matricula, curso, necessidade_especifica, cpf_responsavel) VALUES
 (1, '2025101001', 'Engenharia da Computação', 'Transtorno do Espectro Autista (TEA)', '101.202.303-01'),
 (2, '2025101002', 'Engenharia da Computação', 'Baixa visão', '101.202.303-02'),
@@ -64,7 +64,7 @@ INSERT INTO aluno (id_aluno, matricula, curso, necessidade_especifica, cpf_respo
 (19, '2025101019', 'Engenharia da Computação', 'TDAH', '101.202.303-19'),
 (20, '2025101020', 'Engenharia de Controle e Automação', 'Mobilidade reduzida', '101.202.303-20');
 
---3. Tabela monitor 
+-- 3. Tabela monitor 
 INSERT INTO monitor (id_monitor, nome, matricula, curso, contato) VALUES
 (1, 'Lucas Gabriel Andrade', '2024201001', 'Engenharia da Computação', 'lucas.andrade@campus.edu.br'),
 (2, 'Camila Vitória Nogueira', '2024201002', 'Sistemas de Informação', '(21) 99100-1002'),
@@ -87,7 +87,7 @@ INSERT INTO monitor (id_monitor, nome, matricula, curso, contato) VALUES
 (19, 'Caio Eduardo Correia', '2024201019', 'Engenharia da Computação', 'caio.correia@campus.edu.br'),
 (20, 'Helena Beatriz Santana', '2024201020', 'Sistemas de Informação', '(21) 99100-1020');
 
---4. Tabela atendimento_acompanhamento 
+-- 4. Tabela atendimento_acompanhamento 
 INSERT INTO atendimento_acompanhamento (atendimento, data, horario, resumo_atividade, id_aluno, id_monitor) VALUES
 (1, '2026-04-06', '14:00:00', 'Acolhimento inicial, apresentação do espaço de apoio e organização do cronograma de aulas.', 1, 1),
 (2, '2026-04-07', '15:30:00', 'Configuração de leitor de tela e ajuste de contraste nos materiais de Algoritmos.', 2, 2),
